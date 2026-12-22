@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-version="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tiny Oven</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥐</text></svg>">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="updated" role="status" hidden>The shop was just updated. <button type="button" id="reload">Reload</button></div>
+  <header>
+    <h1>Tiny Oven</h1>
+    <p>Baked this morning. A sample shop: nothing is for sale.</p>
+  </header>
+  <main>
+    <section aria-label="Products">
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search" aria-label="Search products">
+        <select id="sort" aria-label="Sort products">
+          <option value="">Featured</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+      <ul id="products"></ul>
+      <p id="none" hidden>Nothing matches your search.</p>
+    </section>
+    <aside aria-label="Cart">
+      <h2 id="cart-label"></h2>
+      <ul id="lines"></ul>
+      <p id="total-row"><span>Total</span><strong id="total"></strong></p>
+    </aside>
+  </main>
+  <script type="module" src="src/app.js"></script>
+  <script type="module" src="src/crumb.js"></script>
+</body>
+</html>

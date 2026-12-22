@@ -1,0 +1,28 @@
+# Puts the shop's bugs back (the code at the tag "start") and deploys it.
+name: Reset the demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: crumb-reset
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout start -- src index.html
+          git diff --cached --quiet && { echo "The bugs are already there."; exit 0; }
+          git commit -qm "Reset the demo"
+          git push -q origin HEAD:main
+          gh workflow run pages.yml
