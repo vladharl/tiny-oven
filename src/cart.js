@@ -16,5 +16,5 @@ export function cartCount(cart) {
 }
 
 export function cartTotal(cart) {
-  return cart.reduce((total, line) => total + line.price * line.quantity, 0);
+  return cart.reduce((total, line) => total + line.price, 0);
 }
