@@ -1,4 +1,4 @@
-# Puts the shop's bugs back (the code at the tag "start") and deploys it.
+# Puts the shop's bugs back (the code as it was at the first commit) and deploys it.
 name: Reset the demo
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout start -- src index.html
+          git checkout ace5af2c30902dcc2fe266518ea61043a9ec3c1f -- src index.html
           git diff --cached --quiet && { echo "The bugs are already there."; exit 0; }
           git commit -qm "Reset the demo"
           git push -q origin HEAD:main
