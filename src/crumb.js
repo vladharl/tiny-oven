@@ -17,7 +17,6 @@ if (claims) {
   script.src = `${CRUMB}/widget.js`;
   script.dataset.workspace = claims.iss;
   script.dataset.userJwt = token;
-  script.dataset.record = "off";
   document.body.append(script);
   watchVersion();
 } else {
