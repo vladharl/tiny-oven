@@ -40,3 +40,8 @@ test("shows prices and the cart in words", () => {
   assert.equal(cartLabel(0), "Your cart is empty");
   assert.equal(cartLabel(3), "3 items in your cart");
 });
+
+test("search finds names regardless of case", () => {
+  const products = [{ id: "baguette", name: "Baguette" }];
+  assert.deepEqual(searchProducts(products, "baguette").map((p) => p.id), ["baguette"]);
+});

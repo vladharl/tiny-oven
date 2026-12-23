@@ -3,7 +3,7 @@
 export function searchProducts(products, query) {
   const words = query.trim();
   if (!words) return products;
-  return products.filter((product) => product.name.includes(words));
+  return products.filter((product) => product.name.toLowerCase().includes(words.toLowerCase()));
 }
 
 export function sortProducts(products, order) {
