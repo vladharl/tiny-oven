@@ -8,7 +8,7 @@ export function searchProducts(products, query) {
 
 export function sortProducts(products, order) {
   const list = [...products];
-  if (order === "price-low") list.sort((a, b) => b.price - a.price);
+  if (order === "price-low") list.sort((a, b) => a.price - b.price);
   if (order === "price-high") list.sort((a, b) => b.price - a.price);
   if (order === "name") list.sort((a, b) => a.name.localeCompare(b.name));
   return list;

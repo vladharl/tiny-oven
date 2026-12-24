@@ -45,3 +45,9 @@ test("search finds names regardless of case", () => {
   const products = [{ id: "baguette", name: "Baguette" }];
   assert.deepEqual(searchProducts(products, "baguette").map((p) => p.id), ["baguette"]);
 });
+
+test("sorts by price low to high correctly", () => {
+  const products = [{ id: "a", name: "A", price: 20 }, { id: "b", name: "B", price: 10 }];
+  const result = sortProducts(products, "price-low");
+  assert.equal(result[0].id, "b");
+});
